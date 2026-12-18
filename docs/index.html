@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Connext App Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --outer:#e9eff3; --outer-ink:#0a2233; --outer-muted:#4d6577; --outer-card:#ffffff; --outer-line:#cfdde6;
+  --navy:#07263b; --teal:#009b8c; --teal-dark:#00776b; --amber:#ffb703; --coral:#ff6b4a;
+  --ink:#102a3a; --muted:#5d7282; --line:#e2ebf0; --soft:#f2f7f9; --soft-teal:#e6f5f2; --soft-amber:#fff4d6;
+  --good:#12805c; --bad:#c0392b; --radius:18px;
+  --shadow:0 24px 60px rgba(7,38,59,.22),0 4px 14px rgba(7,38,59,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--outer:#05141f;--outer-ink:#eef7fa;--outer-muted:#a9bfcc;--outer-card:#0b2436;--outer-line:#1d3d52;--shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--outer);color:var(--outer-ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(0,155,140,.45);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding:30px 28px 44px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 404px;gap:52px;align-items:start}
+.left{padding-top:14px;max-width:640px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--outer-card);border:1px solid var(--outer-line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.left h1{font-size:clamp(38px,5vw,58px);line-height:1.04;letter-spacing:-.02em;margin:20px 0 16px;font-weight:800}
+.left h1 em{font-style:normal;color:var(--teal)}
+@media (prefers-color-scheme:dark){.left h1 em{color:#2fd4c0}}
+.lead{font-size:17px;line-height:1.65;color:var(--outer-muted);margin:0 0 24px;max-width:560px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.btn{border:0;border-radius:14px;padding:14px 20px;font-weight:800;font-size:15px;min-height:48px;display:inline-flex;align-items:center;gap:9px;justify-content:center;text-decoration:none}
+.btn-primary{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn-primary{background:var(--amber);color:#231a00}}
+.btn-ghost{background:transparent;color:var(--outer-ink);border:1.5px solid var(--outer-line)}
+.btn-teal{background:var(--teal);color:#fff;width:100%}
+.btn-amber{background:var(--amber);color:#231a00;width:100%}
+.btn-soft{background:var(--soft);color:var(--ink);width:100%}
+.btn-danger{background:#fdecea;color:var(--bad);width:100%}
+.btn:active{transform:scale(.985)}
+.demo-card{background:var(--outer-card);border:1px solid var(--outer-line);border-radius:20px;padding:20px 22px;margin-bottom:18px}
+.demo-card h2{font-size:16px;margin:0 0 14px}
+.demo-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.demo-steps li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--outer-muted)}
+.demo-steps b{color:var(--outer-ink)}
+.step-num{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--soft-teal);color:var(--teal-dark);font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.feat{background:var(--outer-card);border:1px solid var(--outer-line);border-radius:16px;padding:16px}
+.feat h3{font-size:14.5px;margin:10px 0 5px}
+.feat p{font-size:13px;line-height:1.55;color:var(--outer-muted);margin:0}
+.feat .fic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft-teal);color:var(--teal-dark)}
+.snap{width:100%;border-collapse:collapse;font-size:13.5px}
+.snap th,.snap td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--outer-line);vertical-align:top;line-height:1.45}
+.snap th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--outer-muted)}
+.snap td:first-child{font-weight:800;white-space:nowrap}
+.left .fine{font-size:13px;color:var(--outer-muted);line-height:1.6;margin-top:16px}
+/* ---------- phone ---------- */
+.phone-wrap{position:sticky;top:24px}
+.phone{width:404px;max-width:100%;height:min(852px,calc(100dvh - 48px));min-height:640px;margin:0 auto;background:#fff;color:var(--ink);border:11px solid #0d1b26;border-radius:46px;box-shadow:var(--shadow);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.statusbar{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:13px;font-weight:800;color:var(--ink);background:#fff;z-index:5}
+.status-icons{display:flex;gap:6px;align-items:center;color:var(--ink)}
+#screen{flex:1;overflow-y:auto;overscroll-behavior:contain;background:#fbfdfe;scrollbar-width:none}
+#screen::-webkit-scrollbar{display:none}
+.screen-pad{padding:14px 18px 22px}
+.bottomnav{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(10px + max(env(safe-area-inset-bottom,0px),0px));z-index:5}
+.nav-btn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:#8aa0ae;padding:7px 2px;border-radius:14px;min-height:52px}
+.nav-btn.active{color:var(--teal-dark)}
+.nav-btn.active .nav-ic{background:var(--soft-teal)}
+.nav-ic{width:44px;height:26px;border-radius:999px;display:grid;place-items:center}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+svg.ic.sm{width:17px;height:17px}
+svg.ic.lg{width:30px;height:30px}
+/* app header / home */
+.app-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.loc-label{font-size:12px;color:var(--muted);font-weight:600}
+.loc-name{font-weight:800;font-size:15px;display:flex;gap:5px;align-items:center;color:var(--ink)}
+.avatar{width:42px;height:42px;flex:0 0 auto;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;border:0}
+.greet{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:2px 0 4px;line-height:1.2}
+.greet-sub{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.5}
+.where{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;text-align:left;box-shadow:0 6px 18px rgba(7,38,59,.06);margin-bottom:18px;min-height:56px}
+.where .pin-dot{width:36px;height:36px;border-radius:11px;background:var(--soft-amber);color:#9a6b00;display:grid;place-items:center}
+.where b{font-size:15.5px;display:block}
+.where span{font-size:12.5px;color:var(--muted)}
+.where .chev{margin-left:auto;color:#9db4c0}
+.sec-title{font-size:16px;font-weight:800;margin:20px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.sec-title button{background:none;border:0;color:var(--teal-dark);font-weight:800;font-size:13px;min-height:36px;padding:4px 2px}
+.svc-hero{width:100%;text-align:left;border:0;border-radius:22px;padding:20px;background:linear-gradient(130deg,#07263b 55%,#0a4a5e);color:#fff;display:flex;gap:16px;align-items:center;min-height:104px;position:relative;overflow:hidden}
+.svc-hero::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,183,3,.22)}
+.svc-hero h3{margin:0 0 5px;font-size:19px}
+.svc-hero p{margin:0;font-size:13px;line-height:1.5;color:#c7dde8;max-width:230px}
+.svc-hero .go{margin-left:auto;z-index:1;background:var(--amber);color:#231a00;font-weight:800;font-size:13px;border-radius:999px;padding:10px 14px;white-space:nowrap}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.svc-card{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;min-height:122px;color:var(--ink)}
+.svc-card h3{margin:12px 0 4px;font-size:15.5px}
+.svc-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.svc-ic{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center}
+.tone-teal{background:var(--soft-teal);color:var(--teal-dark)} .tone-amber{background:var(--soft-amber);color:#9a6b00}
+.tone-coral{background:#ffe9e2;color:#c24a2b} .tone-blue{background:#e3eefb;color:#2456a6} .tone-violet{background:#ece7fb;color:#5b45b8}
+.promo{margin-top:18px;border-radius:20px;padding:18px;background:var(--soft-amber);display:flex;gap:14px;align-items:center;border:1px dashed #e3b83c}
+.promo h3{margin:0 0 4px;font-size:15.5px}.promo p{margin:0;font-size:13px;color:#6b5a22;line-height:1.5}
+.promo .code{font-family:"IBM Plex Mono",monospace;font-weight:600;background:#fff;border-radius:9px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.recent{width:100%;display:flex;gap:13px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px;text-align:left;color:var(--ink)}
+.recent b{font-size:14.5px;display:block;line-height:1.4}.recent span{font-size:12.5px;color:var(--muted)}
+.recent .price{margin-left:auto;font-weight:800;white-space:nowrap}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.trust div{background:var(--soft);border-radius:16px;padding:13px 10px;text-align:center;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink)}
+.trust svg{color:var(--teal-dark);margin-bottom:6px}
+.active-card{background:var(--navy);color:#fff;border-radius:20px;padding:17px;margin-bottom:16px}
+.active-card h3{margin:0 0 4px;font-size:15.5px}.active-card p{margin:0 0 13px;font-size:13px;color:#c7dde8;line-height:1.5}
+.active-card .btn{background:var(--amber);color:#231a00;width:100%}
+/* flow screens */
+.flow-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.back-btn{width:42px;height:42px;border-radius:13px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
+.flow-head h2{font-size:20px;margin:0;letter-spacing:-.01em}
+.flow-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.steps{display:flex;gap:6px;margin:16px 0 18px}
+.steps i{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.steps i.on{background:var(--teal)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:15px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.02em}
+.field select,.field input{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:15px;background:#fff;color:var(--ink);min-height:50px}
+.route-row{display:flex;gap:12px}
+.route-dots{display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.route-dots .d1{width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid var(--soft-teal)}
+.route-dots .ln{width:2px;flex:1;min-height:34px;background:repeating-linear-gradient(#b9cdd8 0 5px,transparent 5px 10px)}
+.route-dots .d2{width:12px;height:12px;border-radius:3px;background:var(--coral);border:3px solid #ffe9e2}
+.route-fields{flex:1;min-width:0}
+.swap-row{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.swap-btn{display:inline-flex;gap:7px;align-items:center;background:var(--soft-teal);color:var(--teal-dark);border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;min-height:38px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);padding:5px;border-radius:15px}
+.seg button{border:0;background:transparent;border-radius:11px;padding:12px;font-weight:800;font-size:14px;color:var(--muted);min-height:46px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(7,38,59,.1)}
+.city-seg{margin-bottom:14px}
+.dist-note{display:flex;gap:10px;background:var(--soft);border-radius:14px;padding:13px 14px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.dist-note svg{color:var(--teal-dark);margin-top:1px}
+.err{background:#fdecea;color:var(--bad);border-radius:13px;padding:12px 14px;font-size:13.5px;font-weight:700;margin-bottom:13px;line-height:1.5}
+.sticky-cta{position:sticky;bottom:0;padding:12px 0 4px;background:linear-gradient(transparent,#fbfdfe 32%)}
+.veh{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:19px;padding:15px;margin-bottom:11px;color:var(--ink)}
+.veh.sel{border-color:var(--teal);background:var(--soft-teal)}
+.veh .svc-ic{width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--navy)}
+.veh.sel .svc-ic{color:var(--teal-dark)}
+.veh h3{margin:0 0 3px;font-size:15.5px}
+.veh p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.veh .cap{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;background:var(--soft);border-radius:999px;padding:4px 9px;color:var(--ink)}
+.veh.sel .cap{background:#fff}
+.veh .fare{margin-left:auto;text-align:right;flex:0 0 auto}
+.veh .fare b{font-size:16.5px;display:block}
+.veh .fare span{font-size:12px;color:var(--muted);white-space:nowrap}
+.radio-dot{width:22px;height:22px;border-radius:50%;border:2px solid #c3d4de;display:grid;place-items:center;flex:0 0 auto}
+.veh.sel .radio-dot,.pay.sel .radio-dot{border-color:var(--teal)}
+.veh.sel .radio-dot::after,.pay.sel .radio-dot::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--teal)}
+.fare-rows{display:grid;gap:9px;font-size:14px}
+.fare-rows .row{display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
+.fare-rows .row b{color:var(--ink);font-weight:700;white-space:nowrap}
+.fare-rows .row.disc,.fare-rows .row.disc b{color:var(--good)}
+.fare-total{display:flex;justify-content:space-between;border-top:1.5px dashed var(--line);padding-top:12px;margin-top:4px;font-size:16px;font-weight:800}
+.pay{width:100%;display:flex;gap:13px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:17px;padding:14px 15px;margin-bottom:10px;color:var(--ink)}
+.pay.sel{border-color:var(--teal);background:var(--soft-teal)}
+.pay b{font-size:14.5px;display:block}.pay span{font-size:12.5px;color:var(--muted)}
+.pay .radio-dot{margin-left:auto}
+.summary-route{display:grid;gap:10px;font-size:14px;line-height:1.5}
+.summary-route .r{display:flex;gap:11px;align-items:flex-start}
+.summary-route svg{color:var(--teal-dark);margin-top:2px}
+.summary-route span{color:var(--muted);font-size:12.5px;display:block}
+/* tracking */
+.mapbox{height:216px;border-radius:22px;position:relative;overflow:hidden;margin-bottom:14px;background:#e8f1ec;background-image:linear-gradient(#d5e4da 1.5px,transparent 1.5px),linear-gradient(90deg,#d5e4da 1.5px,transparent 1.5px);background-size:34px 34px;border:1.5px solid #d5e4da}
+.mapbox .road{position:absolute;background:#fff;border-radius:99px;box-shadow:0 0 0 1.5px #d5e4da}
+.map-label{position:absolute;background:#fff;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;box-shadow:0 4px 12px rgba(7,38,59,.14);max-width:42%;line-height:1.3}
+.marker{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(7,38,59,.35);transition:left 1.2s ease,top 1.2s ease;z-index:3}
+.marker svg{width:24px;height:24px}
+.pin{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3.5px solid #fff;box-shadow:0 3px 9px rgba(7,38,59,.3);z-index:2}
+.eta-band{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:18px;padding:15px 17px;margin-bottom:14px}
+.eta-band b{font-size:16px;display:block}.eta-band span{font-size:12.5px;color:#c7dde8}
+.eta-band .eta-num{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;color:var(--amber);white-space:nowrap}
+.driver{display:flex;gap:14px;align-items:center}
+.driver .avatar{width:54px;height:54px;font-size:18px;background:var(--teal)}
+.driver h3{margin:0 0 3px;font-size:16px}
+.driver p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.plate{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--soft-amber);border:1.5px solid #e3b83c;border-radius:8px;padding:3px 8px;font-size:12.5px;color:#5c4700;white-space:nowrap}
+.icon-btns{display:flex;gap:9px;margin-left:auto}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft-teal);color:var(--teal-dark);display:grid;place-items:center}
+.otp-box{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:15px;padding:13px 15px;margin-top:14px}
+.otp-box span{font-size:13px;color:var(--muted);font-weight:700;line-height:1.45}
+.otp{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;letter-spacing:.22em}
+.timeline{list-style:none;margin:4px 0 0;padding:0}
+.timeline li{display:flex;gap:13px;position:relative;padding-bottom:19px}
+.timeline li:last-child{padding-bottom:2px}
+.timeline li::before{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2.5px;background:var(--line);border-radius:9px}
+.timeline li:last-child::before{display:none}
+.timeline li.done::before{background:var(--teal)}
+.t-dot{width:28px;height:28px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center;flex:0 0 auto;z-index:1;color:#fff}
+.timeline li.done .t-dot{background:var(--teal);border-color:var(--teal)}
+.timeline li.now .t-dot{border-color:var(--amber);background:var(--soft-amber);color:#9a6b00;box-shadow:0 0 0 5px rgba(255,183,3,.22)}
+.timeline b{font-size:14.5px;display:block;padding-top:4px}
+.timeline span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+.timeline li.todo b,.timeline li.todo span{color:#9db4c0}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width 1s ease}
+.stars{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.star-btn{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:#c3d4de;display:grid;place-items:center}
+.star-btn.on{color:#e79a00;border-color:#e3b83c;background:var(--soft-amber)}
+.star-btn svg{width:26px;height:26px;fill:currentColor;stroke:none}
+.cancel-panel{background:#fff7f5;border:1.5px solid #f3c4b8;border-radius:18px;padding:16px;margin-bottom:14px}
+.cancel-panel h3{margin:0 0 6px;font-size:15px}.cancel-panel p{margin:0 0 13px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* bookings / profile / analysis */
+.pill{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill.done{background:var(--soft-teal);color:var(--teal-dark)} .pill.live{background:var(--soft-amber);color:#8a6200}
+.pill.cancel{background:#fdecea;color:var(--bad)}
+.book-card{background:#fff;border:1.5px solid var(--line);border-radius:19px;padding:16px;margin-bottom:12px}
+.book-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.book-top b{font-size:14.5px}
+.book-route{font-size:13.5px;line-height:1.6;color:var(--ink)}
+.book-meta{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+.book-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.book-foot .amt{font-weight:800;font-size:15.5px}
+.mini-btn{border:0;background:var(--soft-teal);color:var(--teal-dark);font-weight:800;font-size:13px;border-radius:11px;padding:11px 15px;min-height:42px}
+.mini-btn.amber{background:var(--soft-amber);color:#8a6200}
+.empty{text-align:center;padding:34px 20px;color:var(--muted);font-size:14px;line-height:1.6}
+.empty .svc-ic{margin:0 auto 13px;width:56px;height:56px}
+.wallet{background:linear-gradient(130deg,#07263b,#0a4a5e);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px}
+.wallet span{font-size:13px;color:#c7dde8}.wallet .bal{font-size:34px;font-weight:800;margin:5px 0 15px}
+.wallet .add-row{display:flex;gap:9px}
+.wallet .add-row button{flex:1;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:11px;font-weight:800;min-height:44px}
+.offer{display:flex;gap:13px;background:#fff;border:1.5px dashed #b9d8d2;border-radius:18px;padding:15px;margin-bottom:11px;align-items:center}
+.offer h3{margin:0 0 3px;font-size:14.5px}.offer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.offer .code{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--teal-dark)}
+.menu-row{width:100%;display:flex;gap:13px;align-items:center;background:#fff;border:0;border-bottom:1px solid var(--line);padding:16px 4px;text-align:left;color:var(--ink);min-height:56px}
+.menu-row:last-child{border-bottom:0}
+.menu-row b{font-size:14.5px;display:block}.menu-row span{font-size:12.5px;color:var(--muted)}
+.menu-row .chev{margin-left:auto;color:#9db4c0}
+.profile-head{display:flex;gap:15px;align-items:center;margin-bottom:16px}
+.profile-head .avatar{width:60px;height:60px;font-size:21px}
+.profile-head h2{margin:0 0 3px;font-size:19px}.profile-head p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.anchor-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px;color:var(--ink);min-height:40px}
+.analysis h3.sec{font-size:18px;margin:24px 0 6px;letter-spacing:-.01em}
+.analysis h3.sec:first-of-type{margin-top:8px}
+.analysis .sub{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0 0 13px}
+.feat-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.feat-list li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6}
+.feat-list li:last-child{border-bottom:0}
+.feat-list svg{color:var(--teal-dark);margin-top:2px}
+.feat-list b{display:block;font-size:14px}
+.feat-list span{color:var(--muted)}
+.brand-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:7px;padding:4px 8px;margin-bottom:9px}
+.tag-porter{background:#e3eefb;color:#2456a6}.tag-rapido{background:var(--soft-amber);color:#8a6200}.tag-connext{background:var(--soft-teal);color:var(--teal-dark)}
+.compare-row{background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:14px 15px;margin-bottom:10px}
+.compare-row h4{margin:0 0 9px;font-size:14px}
+.compare-row p{margin:0 0 7px;font-size:13px;line-height:1.6;color:var(--muted)}
+.compare-row p:last-child{margin-bottom:0}
+.compare-row p b{color:var(--ink)}
+.finding{display:flex;gap:13px;margin-bottom:15px}
+.finding .step-num{width:30px;height:30px;flex-basis:30px}
+.finding b{font-size:14.5px;display:block;margin-bottom:3px}
+.finding p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.62}
+.journey{display:grid;gap:0}
+.journey .j{display:flex;gap:13px;position:relative;padding-bottom:17px}
+.journey .j::before{content:"";position:absolute;left:14px;top:32px;bottom:0;width:2.5px;background:var(--line)}
+.journey .j:last-child::before{display:none}
+.journey .step-num{width:30px;height:30px;flex-basis:30px;z-index:1;background:var(--navy);color:#fff}
+.journey b{font-size:14.5px;display:block;padding-top:5px}
+.journey p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+.flow-line{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12.5px;font-weight:700}
+.flow-line .f{background:var(--soft);border-radius:9px;padding:8px 10px;line-height:1.35}
+.flow-line .arr{color:var(--teal-dark);font-weight:800}
+.toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;font-size:13.5px;font-weight:700;line-height:1.5;box-shadow:0 14px 34px rgba(7,38,59,.35);z-index:20;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.toast.show{opacity:1;transform:none}
+@media (max-width:960px){
+  .wrap{padding:20px 16px 34px}
+  .layout{grid-template-columns:1fr;gap:22px}
+  .left{max-width:none;padding-top:0}
+  .left h1{font-size:34px;margin:14px 0 10px}
+  .lead{font-size:15.5px;margin-bottom:16px}
+  .desktop-only{display:none}
+  .phone-wrap{position:static}
+  .phone{width:min(430px,100%);height:min(820px,calc(100dvh - 30px));min-height:600px}
+}
+@media (max-width:480px){
+  .wrap{padding:14px 10px 26px}
+  .phone{border-width:6px;border-radius:36px}
+  .cta-row .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="layout">
+    <section class="left">
+      <span class="chip"><span class="dot"></span> Connext assignment · Working prototype</span>
+      <h1>One app for moving <em>people and goods.</em></h1>
+      <p class="lead">Connext combines what Porter does best for logistics with what Rapido does best for everyday rides — upfront fares, OTP-verified pickup, live tracking and one simple booking flow for both.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="demoStart" type="button">Start demo booking</button>
+        <button class="btn btn-ghost" id="demoAnalysis" type="button">View Porter vs Rapido analysis</button>
+      </div>
+      <div class="demo-card desktop-only">
+        <h2>Demo it in 60 seconds</h2>
+        <ol class="demo-steps">
+          <li><span class="step-num">1</span><span><b>Pick a service</b> — Send Goods, Bike Taxi, Auto, Cab or Packers &amp; Movers.</span></li>
+          <li><span class="step-num">2</span><span><b>Choose pickup &amp; drop</b> in Bengaluru or Chennai (or type a custom address) and compare vehicles by capacity and fare.</span></li>
+          <li><span class="step-num">3</span><span><b>Check the fare breakup,</b> schedule now or later, pick UPI / card / cash and confirm.</span></li>
+          <li><span class="step-num">4</span><span><b>Meet your driver,</b> share the OTP and watch live tracking move from pickup to delivery.</span></li>
+        </ol>
+      </div>
+      <div class="feat-grid desktop-only">
+        <div class="feat"><div class="fic" data-icon="tag"></div><h3>Upfront fare breakup</h3><p>Base fare, distance charge, platform fee and GST shown before you confirm — no surprises later.</p></div>
+        <div class="feat"><div class="fic" data-icon="shield"></div><h3>OTP-verified pickup</h3><p>The trip starts only when the driver enters your OTP, borrowed from Rapido's safety flow.</p></div>
+        <div class="feat"><div class="fic" data-icon="truck"></div><h3>Capacity-first vehicles</h3><p>Every goods vehicle shows its load capacity up front, the way Porter helps users choose.</p></div>
+        <div class="feat"><div class="fic" data-icon="pin"></div><h3>Live status timeline</h3><p>Driver arriving, picked up, in transit, delivered — one timeline for rides and goods.</p></div>
+      </div>
+      <div class="demo-card desktop-only">
+        <h2>Analysis snapshot</h2>
+        <table class="snap">
+          <tr><th></th><th>Porter</th><th>Rapido</th><th>Connext</th></tr>
+          <tr><td>Core job</td><td>Move goods, parcels &amp; house shifting</td><td>Move people, bike-first</td><td>Both, in one account</td></tr>
+          <tr><td>Trust cue</td><td>Vehicle capacity + fare estimate</td><td>Captain rating + OTP</td><td>Capacity, rating &amp; OTP together</td></tr>
+          <tr><td>Best lesson</td><td>Scheduling &amp; helpers for heavy loads</td><td>Fast, low-fare, low-tap booking</td><td>Schedule goods, ride instantly</td></tr>
+        </table>
+        <p class="fine">Full feature analysis, comparison, UX findings and workflow documentation are inside the app under the <b>Analysis</b> tab.</p>
+      </div>
+      <p class="fine">Prepared by Ghousemoddin Bandar for the Connext assignment (due 19 Dec 2026, 5:00 PM IST). This is a front-end prototype: drivers, distances and fares are simulated to demonstrate the complete user journey.</p>
+    </section>
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" role="region" aria-label="Connext mobile app prototype">
+        <div class="statusbar"><span id="clock">7:23</span><span class="status-icons" aria-hidden="true">
+          <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor" opacity=".35"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".7" y=".7" width="20" height="10.6" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><rect x="22.4" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+        </span></div>
+        <main id="screen" aria-live="polite"></main>
+        <nav class="bottomnav" aria-label="App">
+          <button class="nav-btn" data-tab="home" type="button"><span class="nav-ic" data-icon="home"></span>Home</button>
+          <button class="nav-btn" data-tab="bookings" type="button"><span class="nav-ic" data-icon="list"></span>Bookings</button>
+          <button class="nav-btn" data-tab="analysis" type="button"><span class="nav-ic" data-icon="chart"></span>Analysis</button>
+          <button class="nav-btn" data-tab="profile" type="button"><span class="nav-ic" data-icon="user"></span>Profile</button>
+        </nav>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+var ICONS={
+ home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
+ list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/>',
+ box:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+ bike:'<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4l2.5 7M13 10l2-4h3M9 10 7.5 6H5"/>',
+ auto:'<path d="M5 17V9.5A2.5 2.5 0 0 1 7.5 7h6L19 12v5"/><path d="M5 17h14M5 13h9l2-4"/><circle cx="7.5" cy="18.5" r="1.8"/><circle cx="16.5" cy="18.5" r="1.8"/>',
+ car:'<path d="M4 16 5.6 9.5A2 2 0 0 1 7.5 8h9a2 2 0 0 1 1.9 1.5L20 16"/><path d="M3 16h18v3.5h-2.5M3 19.5h2.5M8.5 19.5h7"/><circle cx="7.5" cy="16.8" r="1.6"/><circle cx="16.5" cy="16.8" r="1.6"/><path d="M5.8 12.5h12.4"/>',
+ truck:'<path d="M2.5 6h12v11h-12z"/><path d="M14.5 10h3.8l3.2 3.6V17h-7"/><circle cx="7" cy="18" r="1.9"/><circle cx="17.5" cy="18" r="1.9"/><path d="M8.9 18h6.7"/>',
+ home2:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/><path d="M9.5 19v-4.5h5V19"/>',
+ pin:'<path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.8"/>',
+ nav:'<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>',
+ wallet:'<path d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12.5v3"/><path d="M3.5 7v10A2.5 2.5 0 0 0 6 19.5h14.5v-10H6A2.5 2.5 0 0 1 3.5 7z"/><path d="M16.5 14.5h.01"/>',
+ tag:'<path d="M3.5 3.5H12l8.5 8.5-8.5 8.5L3.5 12z"/><circle cx="8" cy="8" r="1.6"/>',
+ shield:'<path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.8 4-2.1 7-5.2 7-9.8V5.8z"/><path d="m9 11.8 2.2 2.2L15.4 9.6"/>',
+ star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+ phone:'<path d="M5 3.5h4l1.5 5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5 5 1.5v4a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/>',
+ msg:'<path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.1A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/>',
+ chev:'<path d="m9 5 7 7-7 7"/>',
+ back:'<path d="m15 5-7 7 7 7"/>',
+ swap:'<path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
+ check:'<path d="m4.5 12.5 5 5 10-11"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ zap:'<path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/>',
+ card:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',
+ cash:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/>',
+ upi:'<path d="M7 3.5 3.5 12 7 20.5M12.5 3.5 9 12l3.5 8.5M18 3.5 14.5 12l3.5 8.5"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ route:'<circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h.5" stroke-dasharray="3.5 3"/>',
+ users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.9-3.2 3.1-4.8 6-4.8s5.1 1.6 6 4.8M16 5.6a3.5 3.5 0 0 1 0 5.9M18.4 15.5c1.3.8 2.2 2.2 2.6 4.5"/>',
+ boxCheck:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>'
+};
+function icon(n,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.box)+'</svg>';}
+document.querySelectorAll('[data-icon]').forEach(function(el){el.innerHTML=icon(el.getAttribute('data-icon'));});
+
+var CITIES={
+ Bengaluru:[
+  {name:'Koramangala',x:8,y:6},{name:'Indiranagar',x:11,y:10},{name:'MG Road',x:8,y:12},
+  {name:'HSR Layout',x:9,y:3},{name:'Silk Board',x:7,y:4},{name:'Whitefield',x:20,y:12},
+  {name:'Electronic City',x:9,y:-6},{name:'Jayanagar',x:4,y:6},{name:'Hebbal',x:8,y:19},
+  {name:'KR Puram',x:16,y:14},{name:'Yeshwanthpur',x:2,y:16},{name:'BTM Layout',x:6,y:4}
+ ],
+ Chennai:[
+  {name:'Anna Nagar',x:4,y:13},{name:'T Nagar',x:7,y:8},{name:'Nungambakkam',x:8,y:10},
+  {name:'Guindy',x:5,y:4},{name:'Velachery',x:8,y:0},{name:'Adyar',x:11,y:3},
+  {name:'OMR, Sholinganallur',x:10,y:-8},{name:'Tambaram',x:2,y:-10},{name:'Porur',x:-3,y:6},
+  {name:'Koyambedu',x:2,y:11},{name:'Mylapore',x:11,y:7},{name:'Perungudi',x:10,y:-3}
+ ]
+};
+var SERVICES={
+ goods:{id:'goods',name:'Send Goods',tag:'Parcels, furniture & shop stock',icon:'box',tone:'tone-teal',kind:'goods',vehicles:[
+   {id:'g-bike',name:'Two-Wheeler',icon:'bike',cap:'Up to 20 kg',desc:'Documents, food parcels, small boxes',base:49,perKm:14,eta:'4 min',platform:15},
+   {id:'g-mini',name:'Mini Truck · Tata Ace',icon:'truck',cap:'Up to 750 kg',desc:'Furniture, appliances, shop inventory',base:299,perKm:32,eta:'12 min',platform:25},
+   {id:'g-pickup',name:'Pickup 8 ft',icon:'truck',cap:'Up to 1,250 kg',desc:'Beds, sofas, bulk cartons, machinery',base:449,perKm:42,eta:'18 min',platform:25},
+   {id:'g-truck',name:'Truck 14 ft',icon:'truck',cap:'Up to 2,500 kg',desc:'Full loads, warehouse & office moves',base:899,perKm:58,eta:'30 min',platform:40}]},
+ bike:{id:'bike',name:'Bike Taxi',tag:'Fastest through traffic',icon:'bike',tone:'tone-amber',kind:'ride',vehicles:[
+   {id:'b-std',name:'Bike',icon:'bike',cap:'1 rider · helmet included',desc:'Quick solo trips, beat the traffic',base:29,perKm:11,eta:'3 min',platform:10},
+   {id:'b-plus',name:'Bike Plus',icon:'bike',cap:'1 rider · premium bike',desc:'Newer bikes, top-rated captains',base:45,perKm:15,eta:'5 min',platform:10}]},
+ auto:{id:'auto',name:'Auto',tag:'Everyday short trips',icon:'auto',tone:'tone-coral',kind:'ride',vehicles:[
+   {id:'a-std',name:'Auto Rickshaw',icon:'auto',cap:'Up to 3 riders',desc:'Meter-fair pricing, no haggling',base:40,perKm:16,eta:'5 min',platform:12},
+   {id:'a-xl',name:'Auto XL',icon:'auto',cap:'Up to 4 riders · extra legroom',desc:'Family trips with shopping bags',base:60,perKm:20,eta:'8 min',platform:12}]},
+ cab:{id:'cab',name:'Cab',tag:'Comfort for family & airport',icon:'car',tone:'tone-blue',kind:'ride',vehicles:[
+   {id:'c-mini',name:'Cab Mini',icon:'car',cap:'4 riders · hatchback',desc:'Affordable AC rides across the city',base:79,perKm:18,eta:'6 min',platform:20},
+   {id:'c-sedan',name:'Cab Sedan',icon:'car',cap:'4 riders · extra boot space',desc:'Airport runs and outstation-ready',base:109,perKm:22,eta:'7 min',platform:20},
+   {id:'c-suv',name:'Cab SUV',icon:'car',cap:'6 riders · captain seats',desc:'Group trips, weddings, family outings',base:169,perKm:30,eta:'10 min',platform:25}]},
+ packers:{id:'packers',name:'Packers & Movers',tag:'Home shifting with helpers',icon:'home2',tone:'tone-violet',kind:'goods',vehicles:[
+   {id:'p-1',name:'1 BHK Move',icon:'truck',cap:'Truck + 2 helpers',desc:'Packing, loading, transport, unloading',base:3499,perKm:65,eta:'Scheduled',platform:99},
+   {id:'p-2',name:'2 BHK Move',icon:'truck',cap:'Truck + 3 helpers',desc:'Furniture wrapping & careful handling',base:5499,perKm:75,eta:'Scheduled',platform:99},
+   {id:'p-3',name:'3 BHK / Villa Move',icon:'truck',cap:'Large truck + 4 helpers',desc:'Full-home packing with inventory list',base:8499,perKm:90,eta:'Scheduled',platform:149}]}
+};
+var DRIVERS=[
+ {name:'Ramesh Kumar',rating:'4.9',trips:'2,340 trips',vehicle:'Tata Ace',plate:'KA 05 MN 4821',initials:'RK'},
+ {name:'Arun Prakash',rating:'4.8',trips:'1,860 trips',vehicle:'Honda Activa 6G',plate:'KA 03 HQ 7712',initials:'AP'},
+ {name:'Mohammed Faiz',rating:'4.9',trips:'3,120 trips',vehicle:'Bajaj RE Auto',plate:'KA 51 AB 9034',initials:'MF'},
+ {name:'Deepak Sharma',rating:'4.7',trips:'1,420 trips',vehicle:'Maruti Swift Dzire',plate:'KA 01 MX 2210',initials:'DS'},
+ {name:'Suresh Babu',rating:'4.8',trips:'2,050 trips',vehicle:'Ashok Leyland Dost',plate:'TN 09 CK 6645',initials:'SB'}
+];
+var state={
+ screen:'home',tab:'home',service:'goods',city:'Bengaluru',
+ pickup:'Koramangala',drop:'Indiranagar',customPickup:'',customDrop:'',
+ vehicleId:'g-mini',schedule:'now',scheduleAt:'',payment:'upi',promo:null,
+ wallet:450,activeId:null,cancelOpen:false,error:'',rated:0,
+ bookings:[
+  {id:'CNX2481',service:'goods',serviceName:'Send Goods',vehicle:'Mini Truck · Tata Ace',from:'Koramangala',to:'HSR Layout',when:'Yesterday · 6:40 PM',amount:486,status:'completed',driver:DRIVERS[0],otp:'4812',step:4,rating:5},
+  {id:'CNX2317',service:'bike',serviceName:'Bike Taxi',vehicle:'Bike',from:'MG Road',to:'Koramangala',when:'Mon · 9:15 AM',amount:128,status:'completed',driver:DRIVERS[1],otp:'9027',step:4,rating:5}
+ ]
+};
+var trackTimer=null,toastTimer=null;
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(n){return '₹'+Number(n).toLocaleString('en-IN');}
+function svc(){return SERVICES[state.service];}
+function vehicle(){var v=svc().vehicles.filter(function(x){return x.id===state.vehicleId;})[0];return v||svc().vehicles[0];}
+function placeName(which){
+ var v=which==='pickup'?state.pickup:state.drop;
+ if(v==='__custom'){var t=(which==='pickup'?state.customPickup:state.customDrop).trim();return t||'Custom address';}
+ return v;
+}
+function distanceKm(){
+ var list=CITIES[state.city];
+ function pt(which){var v=which==='pickup'?state.pickup:state.drop;
+   if(v==='__custom'){var t=placeName(which),h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%997;
+     return{x:(h%16),y:(h%11)};}
+   return list.filter(function(p){return p.name===v;})[0]||list[0];}
+ var a=pt('pickup'),b=pt('drop');
+ var d=Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2))*1.35;
+ return Math.max(1.8,Math.round(d*10)/10);
+}
+function fareFor(v){
+ var dist=distanceKm(),extra=Math.max(0,dist-2);
+ var distFare=Math.round(extra*v.perKm);
+ var subtotal=v.base+distFare+v.platform;
+ var discount=state.promo?Math.min(80,Math.round(subtotal*0.2)):0;
+ var gst=Math.round((subtotal-discount)*0.05);
+ return{dist:dist,extra:Math.round(extra*10)/10,base:v.base,distFare:distFare,platform:v.platform,subtotal:subtotal,discount:discount,gst:gst,total:subtotal-discount+gst,perKm:v.perKm};
+}
+function activeBooking(){return state.bookings.filter(function(b){return b.id===state.activeId;})[0]||null;}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3200);}
+function setScreen(screen,tab){state.screen=screen;if(tab)state.tab=tab;state.error='';render();$('#screen').scrollTop=0;}
+function stepsBar(n){var h='<div class="steps" aria-hidden="true">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>';}
+function flowHead(title,sub,back){return '<div class="flow-head"><button class="back-btn" data-action="back" data-to="'+back+'" aria-label="Go back">'+icon('back')+'</button><div><h2>'+title+'</h2><p>'+sub+'</p></div></div>';}
+
+function homeHTML(){
+ var active=activeBooking();
+ var h='<div class="screen-pad">';
+ h+='<div class="app-head"><div><div class="loc-label">Your location</div><div class="loc-name">'+icon('pin','sm')+esc(state.city)+'</div></div><button class="avatar" data-action="tab" data-tab="profile" aria-label="Open profile">GB</button></div>';
+ h+='<h2 class="greet">Namaste, Ghousemoddin</h2><p class="greet-sub">Move yourself, your parcels, or your whole home — one booking flow for everything.</p>';
+ if(active&&active.status==='live'){
+   h+='<div class="active-card"><h3>'+esc(active.serviceName)+' in progress</h3><p>'+esc(active.from)+' → '+esc(active.to)+' · OTP '+esc(active.otp)+'</p><button class="btn" data-action="open-tracking" type="button">Track live</button></div>';
+ }
+ h+='<button class="where" data-action="service" data-service="goods" type="button"><span class="pin-dot">'+icon('nav')+'</span><span><b>Where to?</b><span>Pickup, drop &amp; upfront fare in seconds</span></span><span class="chev">'+icon('chev')+'</span></button>';
+ var g=SERVICES.goods;
+ h+='<button class="svc-hero" data-action="service" data-service="goods" type="button"><span class="svc-ic tone-amber">'+icon('truck','lg')+'</span><span><h3>Send Goods</h3><p>Mini trucks from '+money(299)+' · up to 2,500 kg · helpers available</p></span><span class="go">Book now</span></button>';
+ h+='<div class="svc-grid">';
+ ['bike','auto','cab','packers'].forEach(function(id){var s=SERVICES[id];
+   h+='<button class="svc-card" data-action="service" data-service="'+id+'" type="button"><span class="svc-ic '+s.tone+'">'+icon(s.icon,'lg')+'</span><h3>'+s.name+'</h3><p>'+s.tag+'</p></button>';});
+ h+='</div>';
+ h+='<div class="promo"><div><h3>20% off your first booking</h3><p>Up to ₹80 off on rides and goods across Bengaluru &amp; Chennai.</p></div><span class="code">CONNEXT20</span></div>';
+ h+='<div class="sec-title">Book again</div>';
+ h+='<button class="recent" data-action="rebook" data-index="0" type="button"><span class="svc-ic tone-teal">'+icon('box')+'</span><span><b>Koramangala → HSR Layout</b><span>Send Goods · Mini Truck · Yesterday</span></span><span class="price">₹486</span></button>';
+ h+='<div class="sec-title">Why Connext</div><div class="trust">';
+ h+='<div>'+icon('tag')+'<br>Upfront fare breakup</div><div>'+icon('shield')+'<br>OTP-verified pickup</div><div>'+icon('route')+'<br>Live tracking</div>';
+ h+='</div>';
+ h+='<div class="sec-title">Offers for you<button data-action="tab" data-tab="profile" type="button">See all</button></div>';
+ h+='<div class="offer"><span class="svc-ic tone-amber">'+icon('zap')+'</span><div><h3>Weekend shifting, flat ₹500 off</h3><p>Packers &amp; Movers bookings scheduled Sat–Sun.</p><span class="code">SHIFT500</span></div><button class="mini-btn amber" data-action="apply-promo" data-code="SHIFT500" type="button">Apply</button></div>';
+ h+='</div>';return h;
+}
+function locOptions(selected){
+ var h=CITIES[state.city].map(function(p){return '<option value="'+esc(p.name)+'"'+(p.name===selected?' selected':'')+'>'+esc(p.name)+'</option>';}).join('');
+ h+='<option value="__custom"'+(selected==='__custom'?' selected':'')+'>Custom address…</option>';return h;
+}
+function bookingHTML(){
+ var s=svc(),dist=distanceKm();
+ var h='<div class="screen-pad">'+flowHead(s.name,'Step 1 of 3 · Route & schedule','home')+stepsBar(1);
+ if(state.error)h+='<div class="err">'+esc(state.error)+'</div>';
+ h+='<div class="seg city-seg" role="group" aria-label="City">';
+ ['Bengaluru','Chennai'].forEach(function(c){h+='<button type="button" data-action="city" data-city="'+c+'" class="'+(state.city===c?'on':'')+'">'+c+'</button>';});
+ h+='</div>';
+ h+='<div class="card"><div class="route-row"><div class="route-dots"><span class="d1"></span><span class="ln"></span><span class="d2"></span></div><div class="route-fields">';
+ h+='<div class="field"><label for="pickupSel">Pickup location</label><select id="pickupSel">'+locOptions(state.pickup)+'</select></div>';
+ if(state.pickup==='__custom')h+='<div class="field"><label for="customPickup">Custom pickup address</label><input id="customPickup" placeholder="e.g. 14, 5th Cross, near Forum Mall" value="'+esc(state.customPickup)+'"></div>';
+ h+='<div class="swap-row"><button class="swap-btn" data-action="swap" type="button">'+icon('swap','sm')+'Swap</button></div>';
+ h+='<div class="field" style="margin-bottom:0"><label for="dropSel">Drop location</label><select id="dropSel">'+locOptions(state.drop)+'</select></div>';
+ if(state.drop==='__custom')h+='<div class="field" style="margin-top:13px;margin-bottom:0"><label for="customDrop">Custom drop address</label><input id="customDrop" placeholder="e.g. Tower B, Manyata Tech Park" value="'+esc(state.customDrop)+'"></div>';
+ h+='</div></div></div>';
+ h+='<div class="card"><h3>When do you need it?</h3><div class="seg" role="group" aria-label="Schedule">';
+ h+='<button type="button" data-action="schedule" data-when="now" class="'+(state.schedule==='now'?'on':'')+'">Now</button>';
+ h+='<button type="button" data-action="schedule" data-when="later" class="'+(state.schedule==='later'?'on':'')+'">Schedule later</button></div>';
+ if(state.schedule==='later')h+='<div class="field" style="margin-top:14px;margin-bottom:0"><label for="scheduleAt">Date &amp; time</label><input type="datetime-local" id="scheduleAt" value="'+esc(state.scheduleAt)+'"></div>';
+ h+='</div>';
+ h+='<div class="dist-note">'+icon('route')+'<span><b>'+dist.toFixed(1)+' km</b> estimated road distance · about '+Math.max(8,Math.round(dist*3.2))+' min in current traffic. Final fare is locked before you confirm.</span></div>';
+ h+='<div class="sticky-cta"><button class="btn btn-teal" data-action="to-vehicle" type="button">See vehicles &amp; fares '+icon('chev','sm')+'</button></div>';
+ h+='</div>';return h;
+}
+function vehicleHTML(){
+ var s=svc();
+ var h='<div class="screen-pad">'+flowHead('Choose vehicle','Step 2 of 3 · '+esc(placeName('pickup'))+' → '+esc(placeName('drop')),'booking')+stepsBar(2);
+ s.vehicles.forEach(function(v){var f=fareFor(v),sel=v.id===vehicle().id;
+   h+='<button class="veh'+(sel?' sel':'')+'" data-action="vehicle" data-id="'+v.id+'" type="button" aria-pressed="'+sel+'"><span class="svc-ic">'+icon(v.icon,'lg')+'</span><span><h3>'+v.name+'</h3><p>'+v.desc+'</p><span class="cap">'+v.cap+'</span></span><span class="fare"><b>'+money(f.total)+'</b><span>'+v.eta+' away</span></span><span class="radio-dot"></span></button>';});
+ var f=fareFor(vehicle());
+ h+='<div class="card"><h3>Fare breakup · '+esc(vehicle().name)+'</h3><div class="fare-rows">';
+ h+='<div class="row"><span>Base fare (first 2 km)</span><b>'+money(f.base)+'</b></div>';
+ h+='<div class="row"><span>Distance · '+f.extra.toFixed(1)+' km × '+money(f.perKm)+'</span><b>'+money(f.distFare)+'</b></div>';
+ h+='<div class="row"><span>Platform &amp; insurance fee</span><b>'+money(f.platform)+'</b></div>';
+ if(f.discount)h+='<div class="row disc"><span>Offer '+esc(state.promo)+'</span><b>− '+money(f.discount)+'</b></div>';
+ h+='<div class="row"><span>GST (5%)</span><b>'+money(f.gst)+'</b></div>';
+ h+='<div class="fare-total"><span>Total to pay</span><span>'+money(f.total)+'</span></div></div></div>';
+ h+='<div class="sticky-cta"><button class="btn btn-teal" data-action="to-review" type="button">Continue · '+money(f.total)+' '+icon('chev','sm')+'</button></div>';
+ h+='</div>';return h;
+}
+function scheduleLabel(){
+ if(state.schedule==='now')return 'Now · driver assigned immediately';
+ if(!state.scheduleAt)return 'Scheduled';
+ var d=new Date(state.scheduleAt);
+ return d.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+}
+function reviewHTML(){
+ var s=svc(),v=vehicle(),f=fareFor(v);
+ var pays=[{id:'upi',name:'UPI',sub:'GPay, PhonePe, Paytm — instant',icon:'upi'},
+           {id:'card',name:'Card',sub:'Visa •••• 4242',icon:'card'},
+           {id:'cash',name:'Cash',sub:'Pay the driver after the trip',icon:'cash'}];
+ var h='<div class="screen-pad">'+flowHead('Review & pay','Step 3 of 3 · Confirm your booking','vehicle')+stepsBar(3);
+ if(state.error)h+='<div class="err">'+esc(state.error)+'</div>';
+ h+='<div class="card"><div class="summary-route">';
+ h+='<div class="r">'+icon('pin')+'<div><span>Pickup</span><b>'+esc(placeName('pickup'))+', '+esc(state.city)+'</b></div></div>';
+ h+='<div class="r">'+icon('nav')+'<div><span>Drop · '+f.dist.toFixed(1)+' km</span><b>'+esc(placeName('drop'))+', '+esc(state.city)+'</b></div></div>';
+ h+='<div class="r">'+icon(v.icon)+'<div><span>'+esc(s.name)+'</span><b>'+esc(v.name)+' · '+esc(v.cap)+'</b></div></div>';
+ h+='<div class="r">'+icon('clock')+'<div><span>Schedule</span><b>'+esc(scheduleLabel())+'</b></div></div>';
+ h+='</div></div>';
+ h+='<div class="card"><h3>Payment method</h3>';
+ pays.forEach(function(p){var sel=state.payment===p.id;
+   h+='<button class="pay'+(sel?' sel':'')+'" data-action="payment" data-id="'+p.id+'" type="button" aria-pressed="'+sel+'"><span class="svc-ic tone-teal">'+icon(p.icon)+'</span><span><b>'+p.name+'</b><span>'+p.sub+'</span></span><span class="radio-dot"></span></button>';});
+ if(state.payment==='upi')h+='<div class="field" style="margin:4px 0 0"><label for="upiId">Your UPI ID (optional for demo)</label><input id="upiId" placeholder="yourname@okhdfcbank" autocomplete="off"></div>';
+ h+='</div>';
+ if(!state.promo)h+='<button class="offer" style="width:100%;text-align:left" data-action="apply-promo" data-code="CONNEXT20" type="button"><span class="svc-ic tone-amber">'+icon('tag')+'</span><span><h3>Apply CONNEXT20</h3><p>20% off up to ₹80 on this booking.</p></span><span class="mini-btn amber" style="margin-left:auto">Apply</span></button>';
+ h+='<div class="card"><h3>Fare breakup</h3><div class="fare-rows">';
+ h+='<div class="row"><span>Base fare (first 2 km)</span><b>'+money(f.base)+'</b></div>';
+ h+='<div class="row"><span>Distance · '+f.extra.toFixed(1)+' km × '+money(f.perKm)+'</span><b>'+money(f.distFare)+'</b></div>';
+ h+='<div class="row"><span>Platform &amp; insurance fee</span><b>'+money(f.platform)+'</b></div>';
+ if(f.discount)h+='<div class="row disc"><span>Offer '+esc(state.promo)+'</span><b>− '+money(f.discount)+'</b></div>';
+ h+='<div class="row"><span>GST (5%)</span><b>'+money(f.gst)+'</b></div>';
+ h+='<div class="fare-total"><span>Total</span><span>'+money(f.total)+'</span></div></div></div>';
+ h+='<div class="dist-note" style="margin-bottom:6px">'+icon('shield')+'<span>Free cancellation until the driver reaches pickup. OTP is required to start the trip.</span></div>';
+ h+='<div class="sticky-cta"><button class="btn btn-amber" data-action="confirm" type="button">Confirm booking · '+money(f.total)+'</button></div>';
+ h+='</div>';return h;
+}
+function trackSteps(b){
+ var goods=SERVICES[b.service].kind==='goods';
+ return [
+  {t:'Driver assigned',s:b.driver.name+' accepted your booking'},
+  {t:'Driver arriving at pickup',s:'Share your OTP only when the vehicle arrives'},
+  {t:goods?'Picked up':'Trip started',s:goods?'Goods loaded and verified with OTP':'OTP verified — have a safe ride'},
+  {t:'In transit',s:'Live location shared with you throughout'},
+  {t:goods?'Delivered':'Trip completed',s:goods?'Delivered to '+b.to:'You have reached '+b.to}
+ ];
+}
+function trackingHTML(){
+ var b=activeBooking();
+ if(!b)return '<div class="screen-pad"><div class="empty"><span class="svc-ic tone-teal">'+icon('route','lg')+'</span><h3>No live booking</h3><p>Book a ride or send goods and live tracking will appear here.</p><button class="btn btn-teal" data-action="tab" data-tab="home" type="button">Book now</button></div></div>';
+ var steps=trackSteps(b),step=b.step;
+ var pos=[{l:16,t:76},{l:24,t:64},{l:40,t:52},{l:62,t:38},{l:83,t:24}][Math.min(step,4)];
+ var eta=[b.vehicleEta||'6 min','5 min','—','12 min','Done'][Math.min(step,4)];
+ var h='<div class="screen-pad">';
+ h+='<div class="flow-head"><button class="back-btn" data-action="tab" data-tab="home" aria-label="Go home">'+icon('back')+'</button><div><h2>'+(step>=4?'Booking completed':'Live tracking')+'</h2><p>'+esc(b.id)+' · '+esc(b.serviceName)+' · '+esc(b.when)+'</p></div></div>';
+ h+='<div class="mapbox" aria-label="Schematic live route from '+esc(b.from)+' to '+esc(b.to)+'">';
+ h+='<div class="road" style="left:-6%;top:70%;width:75%;height:17px;transform:rotate(-13deg)"></div>';
+ h+='<div class="road" style="left:38%;top:8%;width:17px;height:78%;transform:rotate(24deg)"></div>';
+ h+='<div class="road" style="left:52%;top:30%;width:58%;height:15px;transform:rotate(-9deg)"></div>';
+ h+='<span class="pin" style="left:16%;top:76%;background:#009b8c"></span><span class="pin" style="left:83%;top:24%;background:#ff6b4a"></span>';
+ h+='<span class="map-label" style="left:5%;top:84%">'+esc(b.from)+'</span>';
+ h+='<span class="map-label" style="right:4%;top:6%">'+esc(b.to)+'</span>';
+ h+='<span class="marker" style="left:'+pos.l+'%;top:'+pos.t+'%">'+icon(SERVICES[b.service].icon)+'</span></div>';
+ h+='<div class="eta-band"><div><b>'+esc(steps[Math.min(step,4)].t)+'</b><span>'+esc(b.from)+' → '+esc(b.to)+'</span></div><span class="eta-num">'+esc(eta)+'</span></div>';
+ h+='<div class="card"><div class="driver"><span class="avatar">'+esc(b.driver.initials)+'</span><div><h3>'+esc(b.driver.name)+'</h3><p>★ '+esc(b.driver.rating)+' · '+esc(b.driver.vehicle)+'<br>'+esc(b.driver.trips)+'</p><span class="plate">'+esc(b.driver.plate)+'</span></div>';
+ h+='<div class="icon-btns"><button class="icon-btn" data-action="call" aria-label="Call driver" type="button">'+icon('phone')+'</button><button class="icon-btn" data-action="message" aria-label="Message driver" type="button">'+icon('msg')+'</button></div></div>';
+ if(step<2)h+='<div class="otp-box"><span>Share this OTP with the driver<br>to start the trip</span><span class="otp">'+esc(b.otp)+'</span></div>';
+ h+='</div>';
+ h+='<div class="card"><h3>Trip progress</h3><div class="progress"><i style="width:'+(step/4*100)+'%"></i></div><ol class="timeline">';
+ steps.forEach(function(s,i){
+   var cls=i<step?'done':(i===step?'now':'todo');
+   if(step>=4)cls='done';
+   h+='<li class="'+cls+'"><span class="t-dot">'+(cls==='done'?icon('check','sm'):icon('clock','sm'))+'</span><span><b>'+esc(s.t)+'</b><span>'+esc(s.s)+'</span></span></li>';});
+ h+='</ol></div>';
+ if(step>=4){
+   h+='<div class="card" style="text-align:center"><h3>How was your experience?</h3><div class="stars" role="group" aria-label="Rate your trip">';
+   for(var i=1;i<=5;i++)h+='<button class="star-btn'+(state.rated>=i?' on':'')+'" data-action="rate" data-n="'+i+'" aria-label="Rate '+i+' stars" type="button">'+icon('star')+'</button>';
+   h+='</div><p style="color:var(--muted);font-size:13.5px;margin:0 0 14px">'+(state.rated?'Thanks for rating '+state.rated+' stars.':'Tap a star to rate '+esc(b.driver.name)+'.')+'</p>';
+   h+='<div class="fare-rows" style="text-align:left"><div class="row"><span>Paid via '+esc(b.paymentLabel)+'</span><b>'+money(b.amount)+'</b></div><div class="row"><span>Receipt</span><b>'+esc(b.id)+'</b></div></div></div>';
+   h+='<div class="two-col"><button class="btn btn-soft" data-action="rebook-active" type="button">Book again</button><button class="btn btn-teal" data-action="tab" data-tab="bookings" type="button">View bookings</button></div>';
+ }else{
+   if(state.cancelOpen){
+     h+='<div class="cancel-panel"><h3>Cancel this booking?</h3><p>'+(step<2?'Cancellation is free before pickup. The driver will be notified immediately.':'The trip has started. Cancelling now may attract a fee in the live product.')+'</p><div class="two-col"><button class="btn btn-soft" data-action="cancel-close" type="button">Keep booking</button><button class="btn btn-danger" data-action="cancel-confirm" type="button">Yes, cancel</button></div></div>';
+   }
+   h+='<button class="btn btn-teal" data-action="simulate-next" type="button" style="margin-bottom:10px">Simulate next step (demo)</button>';
+   if(!state.cancelOpen)h+='<button class="btn btn-danger" data-action="cancel-open" type="button">Cancel booking</button>';
+ }
+ h+='</div>';return h;
+}
+function statusPill(b){
+ if(b.status==='live')return '<span class="pill live">Live</span>';
+ if(b.status==='cancelled')return '<span class="pill cancel">Cancelled</span>';
+ return '<span class="pill done">Completed</span>';
+}
+function bookingsHTML(){
+ var h='<div class="screen-pad"><h2 class="greet" style="margin-top:4px">My bookings</h2><p class="greet-sub">Live trips, past rides and goods deliveries in one place.</p>';
+ if(!state.bookings.length)h+='<div class="empty"><span class="svc-ic tone-teal">'+icon('list','lg')+'</span><p>No bookings yet.</p></div>';
+ state.bookings.forEach(function(b,i){
+   h+='<div class="book-card"><div class="book-top"><b>'+esc(b.serviceName)+' · '+esc(b.vehicle)+'</b>'+statusPill(b)+'</div>';
+   h+='<div class="book-route">'+esc(b.from)+' → '+esc(b.to)+'</div>';
+   h+='<div class="book-meta">'+esc(b.id)+' · '+esc(b.when)+(b.driver?' · '+esc(b.driver.name)+' ★ '+esc(b.driver.rating):'')+(b.rating?' · You rated '+b.rating+'★':'')+'</div>';
+   h+='<div class="book-foot"><span class="amt">'+money(b.amount)+'</span>';
+   if(b.status==='live')h+='<button class="mini-btn amber" data-action="open-tracking" type="button">Track live</button>';
+   else h+='<button class="mini-btn" data-action="rebook" data-index="'+i+'" type="button">Book again</button>';
+   h+='</div></div>';});
+ h+='<div class="dist-note">'+icon('shield')+'<span>Every booking keeps its OTP, driver details, fare breakup and receipt — the same record support teams use to resolve disputes.</span></div>';
+ h+='</div>';return h;
+}
+function profileHTML(){
+ var h='<div class="screen-pad">';
+ h+='<div class="profile-head"><span class="avatar">GB</span><div><h2>Ghousemoddin Bandar</h2><p>ghousemoddin20@gmail.com<br>Bengaluru · Member since 2026</p></div></div>';
+ h+='<div class="wallet"><span>Connext Wallet balance</span><div class="bal">'+money(state.wallet)+'</div><div class="add-row">';
+ [100,250,500].forEach(function(n){h+='<button data-action="wallet-add" data-n="'+n+'" type="button">+ ₹'+n+'</button>';});
+ h+='</div></div>';
+ h+='<div class="sec-title">Offers</div>';
+ var offers=[
+  {code:'CONNEXT20',t:'20% off, up to ₹80',s:'First booking · rides and goods',tone:'tone-amber',ic:'zap'},
+  {code:'SHIFT500',t:'Flat ₹500 off home shifting',s:'Packers & Movers, Sat–Sun slots',tone:'tone-violet',ic:'home2'},
+  {code:'GOODS10',t:'10% off mini-truck bookings',s:'Weekday business deliveries',tone:'tone-teal',ic:'truck'}];
+ offers.forEach(function(o){
+   var applied=state.promo===o.code;
+   h+='<div class="offer"><span class="svc-ic '+o.tone+'">'+icon(o.ic)+'</span><div><h3>'+o.t+'</h3><p>'+o.s+'</p><span class="code">'+o.code+'</span></div><button class="mini-btn" style="margin-left:auto" data-action="apply-promo" data-code="'+o.code+'" type="button">'+(applied?'Applied':'Apply')+'</button></div>';});
+ h+='<div class="sec-title">Account</div><div class="card" style="padding:4px 14px">';
+ var rows=[['pin','Saved addresses','Home · Koramangala, Work · MG Road'],['card','Payment methods','UPI, Visa •••• 4242, Cash'],['shield','Safety centre','Share trip, emergency contacts, SOS'],['users','Refer & earn','Invite friends, both get ₹100'],['msg','Help & support','24×7 chat and call support']];
+ rows.forEach(function(r){h+='<button class="menu-row" data-action="menu" data-name="'+r[1]+'" type="button"><span class="svc-ic tone-teal">'+icon(r[0])+'</span><span><b>'+r[1]+'</b><span>'+r[2]+'</span></span><span class="chev">'+icon('chev')+'</span></button>';});
+ h+='</div></div>';return h;
+}
+function featList(items){
+ var h='<ul class="feat-list">';
+ items.forEach(function(it){h+='<li>'+icon('check','sm')+'<span><b>'+it[0]+'</b><span>'+it[1]+'</span></span></li>';});
+ return h+'</ul>';
+}
+function analysisHTML(){
+ var h='<div class="screen-pad analysis">';
+ h+='<h2 class="greet" style="margin-top:4px">Porter × Rapido analysis</h2><p class="greet-sub">Reverse-engineering notes and the workflow behind this Connext prototype — the written deliverable for the assignment.</p>';
+ h+='<div class="chip-row">';
+ [['porter','Porter'],['rapido','Rapido'],['compare','Compare'],['ux','UX findings'],['flow','Workflow']].forEach(function(c){
+   h+='<button class="anchor-chip" data-action="jump" data-target="sec-'+c[0]+'" type="button">'+c[1]+'</button>';});
+ h+='</div>';
+ h+='<h3 class="sec" id="sec-porter">1 · Porter — feature analysis</h3><p class="sub">Porter is a logistics-first platform: it helps individuals and businesses move goods with the right vehicle, at a known price, without owning a truck.</p>';
+ h+='<div class="card"><span class="brand-tag tag-porter">Goods & logistics</span>'+featList([
+  ['Vehicle ladder by capacity','Two-wheelers for parcels up to large trucks; capacity (kg / ft) is shown before booking so users self-select correctly.'],
+  ['Upfront fare estimate','Pickup + drop produce an estimated fare before confirmation, reducing negotiation and phone calls.'],
+  ['Schedule for later','Goods moves are planned, not instant — date/time scheduling and advance booking are core, not an add-on.'],
+  ['Helpers & packing add-ons','Labour for loading/unloading and packers-and-movers flows handle the heavy, anxious part of shifting.'],
+  ['Live tracking & driver details','Vehicle number, driver contact and trip status keep both sender and receiver informed.'],
+  ['Business use cases','Repeat routes, GST invoicing and enterprise logistics sit on top of the same booking engine.']
+ ])+'</div>';
+ h+='<h3 class="sec" id="sec-rapido">2 · Rapido — feature analysis</h3><p class="sub">Rapido is a people-first, bike-taxi-led platform built for fast, affordable, everyday travel in Indian traffic.</p>';
+ h+='<div class="card"><span class="brand-tag tag-rapido">Rides & bike taxi</span>'+featList([
+  ['Bike-first, low fare','Two-wheelers undercut autos and cabs on price and time — the core reason users open the app.'],
+  ['Very low-tap booking','Saved places, one-tap rebooking and a short funnel from “where to?” to captain assigned.'],
+  ['Captain trust cues','Name, photo, rating, vehicle and plate are shown immediately after booking.'],
+  ['OTP to start the trip','The ride begins only with the rider’s OTP, preventing wrong pickups and fake starts.'],
+  ['Safety toolkit','Share trip, emergency contacts and in-app support address the trust gap of bike taxis.'],
+  ['Offers & wallet','Coupons, cashback and wallet balance keep price-sensitive users coming back.']
+ ])+'</div>';
+ h+='<h3 class="sec" id="sec-compare">3 · Side-by-side comparison</h3><p class="sub">Same city, same roads — two different jobs. Connext keeps both jobs in one account.</p>';
+ var rows=[
+  ['Core job','Move goods: parcels, furniture, shifting, business loads.','Move people: bike taxi first, then auto and cab.','One home screen, five services, shared wallet & history.'],
+  ['Booking trigger','Planned: “I need a truck tomorrow at 10.”','Instant: “I need to leave now.”','“Now” for rides, “Schedule later” for goods — same screen.'],
+  ['Vehicle choice','By load capacity (kg, feet, helpers).','By comfort and price (bike / auto / cab).','Capacity shown for goods, seats for rides.'],
+  ['Pricing','Distance + vehicle class estimate, add-ons for labour.','Distance-based fare, heavy use of offers.','One fare engine: base + per-km + fee + GST, breakup always visible.'],
+  ['Trust & safety','Driver/vehicle details, tracking, support for damaged goods.','Captain rating, OTP start, share-trip, SOS.','Rating + plate + OTP + live timeline on every booking.'],
+  ['Payments','UPI, card, cash, business billing.','UPI, wallet, cash, coupons.','UPI / card / cash + Connext Wallet and offers.'],
+  ['Retention','Repeat business routes and shifting needs.','Daily commute habit and low fares.','A user who rides daily also shifts and sends — cross-sell built in.']
+ ];
+ rows.forEach(function(r){h+='<div class="compare-row"><h4>'+r[0]+'</h4><p><b>Porter —</b> '+r[1]+'</p><p><b>Rapido —</b> '+r[2]+'</p><p><b>Connext —</b> '+r[3]+'</p></div>';});
+ h+='<h3 class="sec" id="sec-ux">4 · Key UX findings</h3><p class="sub">What the two apps taught us, and what this prototype deliberately copies or fixes.</p>';
+ var finds=[
+  ['Show the price before the commitment','Both apps estimate the fare early. Connext goes further: a full breakup (base, per-km, fee, GST) on the vehicle and review screens, so the total never feels invented.'],
+  ['Capacity beats vehicle names','Users do not know a “Tata Ace” from a “Dost” — they know “my sofa” or “20 kg”. Labelling vehicles by capacity and use-case prevents wrong bookings and failed pickups.'],
+  ['OTP is a trust feature, not a formality','Rapido’s OTP start solves wrong-rider pickups. Connext applies it to goods too, so a parcel is never loaded into the wrong truck.'],
+  ['One timeline for every job','“Driver arriving → picked up → in transit → delivered” works for a person and a parcel. A single status language keeps support, notifications and UI simple.'],
+  ['Scheduling is a first-class citizen','Goods and shifting are planned days ahead; rides are instant. A Now / Later toggle in the same flow serves both without two apps.'],
+  ['Design for one hand and weak networks','Large tap targets, saved places, rebooking and minimal typing matter more than decoration for users booking from a shop counter or a moving bus.']
+ ];
+ finds.forEach(function(f,i){h+='<div class="finding"><span class="step-num">'+(i+1)+'</span><span><b>'+f[0]+'</b><p>'+f[1]+'</p></span></div>';});
+ h+='<h3 class="sec" id="sec-flow">5 · Connext workflow documentation</h3><p class="sub">The end-to-end user journey implemented in this prototype.</p>';
+ h+='<div class="card"><div class="journey">';
+ var journey=[
+  ['Open & choose a service','Home shows Send Goods, Bike Taxi, Auto, Cab and Packers & Movers, plus offers and one-tap rebooking.'],
+  ['Enter pickup & drop','Preset city areas (Bengaluru / Chennai) or a custom address; distance and travel time are estimated instantly.'],
+  ['Pick a vehicle','Vehicles are compared by capacity, ETA and total fare, with the fare breakup visible.'],
+  ['Schedule & pay','Book now or schedule later; pay by UPI, card or cash; apply an offer code.'],
+  ['Driver assigned','Name, rating, vehicle, number plate and a 4-digit OTP are shown; call/message actions are one tap away.'],
+  ['Track live','A status timeline moves through arriving, picked up, in transit and delivered/completed.'],
+  ['Complete & rate','Receipt, payment summary and star rating close the loop; the booking lands in history for rebooking.']
+ ];
+ journey.forEach(function(j,i){h+='<div class="j"><span class="step-num">'+(i+1)+'</span><span><b>'+j[0]+'</b><p>'+j[1]+'</p></span></div>';});
+ h+='</div></div>';
+ function flowCard(title,steps){
+   var s='<div class="card"><h3>'+title+'</h3><div class="flow-line">';
+   steps.forEach(function(st,i){if(i)s+='<span class="arr">→</span>';s+='<span class="f">'+st+'</span>';});
+   return s+'</div></div>';
+ }
+ h+=flowCard('Booking flow',['Service','Pickup / drop','Vehicle','Schedule','Payment','Confirm','Driver assigned']);
+ h+=flowCard('Pricing flow',['Road distance','Base fare (2 km)','Per-km charge','Platform fee','Offer discount','GST 5%','Locked total']);
+ h+=flowCard('Tracking flow',['Assigned','Arriving','OTP verified','Picked up / started','In transit','Delivered / completed']);
+ h+=flowCard('Payment flow',['Choose UPI / card / cash','Authorise or pay on completion','Receipt in bookings','Wallet & offers updated']);
+ h+='<h3 class="sec">6 · Prototype scope & next steps</h3><p class="sub">What is simulated here, and how it becomes a real product.</p>';
+ h+='<div class="card">'+featList([
+  ['In this prototype','Complete booking, fare, scheduling, payment choice, driver assignment, OTP, live-tracking simulation, cancellation, history, wallet, offers and profile — all interactive.'],
+  ['Simulated for the demo','Driver matching, GPS movement, distances and payments are front-end simulations with realistic Indian data and rupee pricing.'],
+  ['Production architecture','Mobile app (React Native / Flutter) + Spring Boot or Node APIs, PostgreSQL, Google Maps / Mappls for routing, Razorpay/UPI for payments, FCM for notifications, and a driver app with KYC and earnings.'],
+  ['Roadmap','Real-time driver matching, surge & toll logic, GST invoicing for businesses, multi-stop deliveries, and Hindi/regional-language support.']
+ ])+'</div>';
+ h+='<button class="btn btn-teal" data-action="service" data-service="goods" type="button" style="margin-top:6px">Try the booking flow</button>';
+ h+='</div>';return h;
+}
+function render(){
+ var el=$('#screen'),html='';
+ if(state.screen==='home')html=homeHTML();
+ else if(state.screen==='booking')html=bookingHTML();
+ else if(state.screen==='vehicle')html=vehicleHTML();
+ else if(state.screen==='review')html=reviewHTML();
+ else if(state.screen==='tracking')html=trackingHTML();
+ else if(state.screen==='bookings')html=bookingsHTML();
+ else if(state.screen==='analysis')html=analysisHTML();
+ else if(state.screen==='profile')html=profileHTML();
+ el.innerHTML=html;
+ document.querySelectorAll('.nav-btn').forEach(function(b){
+   b.classList.toggle('active',b.getAttribute('data-tab')===state.tab);});
+ bindInputs();
+}
+function bindInputs(){
+ var p=$('#pickupSel'),d=$('#dropSel'),cp=$('#customPickup'),cd=$('#customDrop'),sa=$('#scheduleAt');
+ if(p)p.addEventListener('change',function(){state.pickup=p.value;render();});
+ if(d)d.addEventListener('change',function(){state.drop=d.value;render();});
+ if(cp)cp.addEventListener('input',function(){state.customPickup=cp.value;});
+ if(cd)cd.addEventListener('input',function(){state.customDrop=cd.value;});
+ if(sa)sa.addEventListener('change',function(){state.scheduleAt=sa.value;});
+}
+function defaultVehicle(service){return {goods:'g-mini',bike:'b-std',auto:'a-std',cab:'c-mini',packers:'p-1'}[service];}
+function startService(service){
+ state.service=service;state.vehicleId=defaultVehicle(service);
+ if(service==='packers'&&state.schedule==='now'){state.schedule='later';ensureSchedule();}
+ setScreen('booking','home');
+}
+function ensureSchedule(){
+ if(state.scheduleAt)return;
+ var d=new Date(Date.now()+2*60*60*1000);d.setMinutes(0,0,0);
+ function pad(n){return (n<10?'0':'')+n;}
+ state.scheduleAt=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function validateRoute(){
+ if(state.pickup==='__custom'&&!state.customPickup.trim())return 'Please type your custom pickup address.';
+ if(state.drop==='__custom'&&!state.customDrop.trim())return 'Please type your custom drop address.';
+ if(placeName('pickup').toLowerCase()===placeName('drop').toLowerCase())return 'Pickup and drop cannot be the same place. Please choose a different drop location.';
+ if(state.schedule==='later'&&!state.scheduleAt)return 'Please pick a date and time, or choose “Now”.';
+ return '';
+}
+function driverFor(service){
+ var idx={goods:0,bike:1,auto:2,cab:3,packers:4}[service]||0;
+ var base=DRIVERS[idx],v=vehicle();
+ var platePrefix=state.city==='Chennai'?'TN 09':'KA 05';
+ return{name:base.name,rating:base.rating,trips:base.trips,initials:base.initials,
+        vehicle:v.name.split('·')[1]?v.name.split('·')[1].trim():base.vehicle,
+        plate:platePrefix+' '+base.plate.split(' ').slice(2).join(' ')};
+}
+function confirmBooking(){
+ var err=validateRoute();if(err){state.error=err;render();return;}
+ var f=fareFor(vehicle());
+ var payLabel={upi:'UPI',card:'Card •••• 4242',cash:'Cash'}[state.payment];
+ var b={id:'CNX'+Math.floor(1000+Math.random()*9000),service:state.service,serviceName:svc().name,
+   vehicle:vehicle().name,vehicleEta:vehicle().eta,from:placeName('pickup'),to:placeName('drop'),
+   when:scheduleLabel(),amount:f.total,status:'live',driver:driverFor(state.service),
+   otp:String(Math.floor(1000+Math.random()*9000)),step:0,paymentLabel:payLabel,rating:0};
+ state.bookings.unshift(b);state.activeId=b.id;state.rated=0;state.cancelOpen=false;
+ setScreen('tracking','bookings');
+ toast('Booking confirmed. '+b.driver.name+' is assigned — OTP '+b.otp+'.');
+ scheduleAdvance();
+}
+function scheduleAdvance(){
+ clearTimeout(trackTimer);
+ trackTimer=setTimeout(function(){advanceTracking(false);},7000);
+}
+function advanceTracking(manual){
+ var b=activeBooking();if(!b||b.status!=='live')return;
+ if(b.step<4){b.step++;}
+ if(b.step>=4){b.status='completed';clearTimeout(trackTimer);toast('Booking '+b.id+' completed. Receipt saved in My Bookings.');}
+ else if(!manual){scheduleAdvance();}
+ if(state.screen==='tracking')render();
+ if(state.screen==='home')render();
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-action],[data-tab].nav-btn');if(!t)return;
+ var a=t.getAttribute('data-action');
+ if(t.classList.contains('nav-btn')){var tab=t.getAttribute('data-tab');setScreen(tab,tab);return;}
+ if(a==='tab'){var tb=t.getAttribute('data-tab');setScreen(tb,tb);}
+ else if(a==='service'){startService(t.getAttribute('data-service'));}
+ else if(a==='back'){setScreen(t.getAttribute('data-to'),'home');}
+ else if(a==='city'){state.city=t.getAttribute('data-city');
+   state.pickup=CITIES[state.city][0].name;state.drop=CITIES[state.city][1].name;
+   state.customPickup='';state.customDrop='';render();}
+ else if(a==='swap'){var tmp=state.pickup;state.pickup=state.drop;state.drop=tmp;
+   var tc=state.customPickup;state.customPickup=state.customDrop;state.customDrop=tc;render();}
+ else if(a==='schedule'){state.schedule=t.getAttribute('data-when');if(state.schedule==='later')ensureSchedule();render();}
+ else if(a==='to-vehicle'){var err=validateRoute();if(err){state.error=err;render();$('#screen').scrollTop=0;}else setScreen('vehicle','home');}
+ else if(a==='vehicle'){state.vehicleId=t.getAttribute('data-id');render();}
+ else if(a==='to-review'){setScreen('review','home');}
+ else if(a==='payment'){state.payment=t.getAttribute('data-id');render();}
+ else if(a==='apply-promo'){state.promo=t.getAttribute('data-code');
+   toast('Offer '+state.promo+' applied. Discount shows in the fare breakup.');
+   if(state.screen==='review'||state.screen==='vehicle'||state.screen==='profile')render();}
+ else if(a==='confirm'){confirmBooking();}
+ else if(a==='open-tracking'){setScreen('tracking','bookings');}
+ else if(a==='simulate-next'){advanceTracking(true);if(activeBooking()&&activeBooking().status==='live')scheduleAdvance();}
+ else if(a==='cancel-open'){state.cancelOpen=true;render();}
+ else if(a==='cancel-close'){state.cancelOpen=false;render();}
+ else if(a==='cancel-confirm'){var b=activeBooking();if(b){b.status='cancelled';}clearTimeout(trackTimer);
+   state.cancelOpen=false;setScreen('bookings','bookings');toast('Booking cancelled. No charge was made.');}
+ else if(a==='rate'){state.rated=Number(t.getAttribute('data-n'));var bk=activeBooking();if(bk)bk.rating=state.rated;render();}
+ else if(a==='rebook'){var src=state.bookings[Number(t.getAttribute('data-index'))];
+   if(src){state.service=src.service;state.vehicleId=defaultVehicle(src.service);
+     if(CITIES[state.city].some(function(p){return p.name===src.from;}))state.pickup=src.from;
+     if(CITIES[state.city].some(function(p){return p.name===src.to;}))state.drop=src.to;
+     setScreen('booking','home');toast('Route loaded — review and confirm to rebook.');}}
+ else if(a==='rebook-active'){var ab=activeBooking();if(ab){state.service=ab.service;state.vehicleId=defaultVehicle(ab.service);setScreen('booking','home');}}
+ else if(a==='wallet-add'){state.wallet+=Number(t.getAttribute('data-n'));render();toast('₹'+t.getAttribute('data-n')+' added to your Connext Wallet.');}
+ else if(a==='call'){toast('Calling your driver… (simulated in this prototype)');}
+ else if(a==='message'){toast('Chat with your driver opens here in the live app.');}
+ else if(a==='menu'){toast(t.getAttribute('data-name')+' — included in the full product scope.');}
+ else if(a==='jump'){var el=document.getElementById(t.getAttribute('data-target'));
+   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+function tickClock(){var d=new Date();var h=d.getHours()%12;if(h===0)h=12;
+ var m=d.getMinutes();$('#clock').textContent=h+':'+(m<10?'0':'')+m;}
+tickClock();setInterval(tickClock,30000);
+$('#demoStart').addEventListener('click',function(){
+ document.getElementById('phoneWrap').scrollIntoView({behavior:'smooth',block:'center'});
+ startService('goods');});
+$('#demoAnalysis').addEventListener('click',function(){
+ document.getElementById('phoneWrap').scrollIntoView({behavior:'smooth',block:'center'});
+ setScreen('analysis','analysis');});
+render();
+</script>
+</body>
+</html>
