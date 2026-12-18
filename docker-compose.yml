@@ -1,0 +1,45 @@
+# Connext Java Full Stack: React frontend + Spring Boot backend + MySQL
+# Run everything:  docker compose up --build   ->  http://localhost:5173
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: connext-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-connext_root}
+      MYSQL_DATABASE: connext
+      MYSQL_USER: connext
+      MYSQL_PASSWORD: ${DB_PASSWORD:-connext_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - connext-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    container_name: connext-backend
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/connext?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      DB_USERNAME: connext
+      DB_PASSWORD: ${DB_PASSWORD:-connext_pass}
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: .
+    container_name: connext-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  connext-mysql-data:
