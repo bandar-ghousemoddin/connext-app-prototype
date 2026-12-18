@@ -6,25 +6,15 @@ A working prototype of the **Connext** application, built after reverse-engineer
 
 Built as a **Java Full Stack** project: React frontend, Spring Boot REST API, JPA/Hibernate persistence, MySQL in Docker (H2 for zero-setup dev), all runnable with one Docker Compose command.
 
-> Assignment for Connext India — Full Stack Developer role, by **Ghousemoddin Bandar**.
->
-> **▶ Live demo (no login, open in any browser):** https://muse.ai/s/connext-app-prototype-xkg6xqbxyxixgdx0xc/RSaPj5rPstTUzJxaBNMA7iGArIDxyR0diRZxBaQbbvY
->
-> **💻 GitHub repository:** https://github.com/bandar-ghousemoddin/connext-app-prototype
->
-> **📄 Research:** [`ANALYSIS.md`](./ANALYSIS.md) · **🎬 Demo guide:** [`DEMO.md`](./DEMO.md)
+Assignment submission for the Full Stack Developer role at Connext India, by Ghousemoddin Bandar.
 
-## Assignment Deliverables — HR Requirement → Where It Is
+Live demo: https://muse.ai/s/connext-app-prototype-xkg6xqbxyxixgdx0xc/RSaPj5rPstTUzJxaBNMA7iGArIDxyR0diRZxBaQbbvY
 
-| HR requirement | Delivered in |
-|---|---|
-| Porter analysis — app flow & UI, key features, booking / pricing / tracking / order management | [`ANALYSIS.md`](./ANALYSIS.md) §1 (explicit sub-sections 1.1–1.7) |
-| Rapido analysis — booking journey, ride/service selection, pricing, tracking, payment, UI/UX | [`ANALYSIS.md`](./ANALYSIS.md) §2 (explicit sub-sections 2.1–2.7) |
-| Comparison + findings applied to the prototype | `ANALYSIS.md` §3–§4; in-app **Porter vs Rapido Analysis** tab |
-| Basic documentation of application workflows | `ANALYSIS.md` §5 (booking, pricing, tracking, payment, order management, cancellation, rating/support) |
-| Working Connext app prototype — essential screens, core functionalities, smooth user journey | Live demo link above + this repo (React frontend + Spring Boot API + MySQL, Docker Compose) |
-| Demo of implemented basic functionalities | [`DEMO.md`](./DEMO.md) — 2-minute script, exact click steps, Docker steps, API curl examples |
-| Deadline | 19 December 2026, 5:00 PM IST |
+## What is included
+
+- `ANALYSIS.md` - Porter and Rapido feature analysis, comparison, and the application workflows (booking, pricing, tracking, payment and order management)
+- Working prototype - React frontend with Spring Boot REST APIs and MySQL, runnable with Docker Compose
+- `DEMO.md` - steps to run and demo the application
 
 ## Features
 
