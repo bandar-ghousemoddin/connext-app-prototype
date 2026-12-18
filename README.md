@@ -8,7 +8,7 @@ Built as a **Java Full Stack** project: React frontend, Spring Boot REST API, JP
 
 Assignment submission for the Full Stack Developer role at Connext India, by Ghousemoddin Bandar.
 
-Live demo: https://muse.ai/s/connext-app-prototype-xkg6xqbxyxixgdx0xc/RSaPj5rPstTUzJxaBNMA7iGArIDxyR0diRZxBaQbbvY
+Live demo: https://bandar-ghousemoddin.github.io/connext-app-prototype/
 
 ## What is included
 

@@ -2,7 +2,7 @@
 
 **Move Anything, Anywhere** · Connext assignment prototype by Ghousemoddin Bandar
 
-- **Live demo (no login):** https://muse.ai/s/connext-app-prototype-xkg6xqbxyxixgdx0xc/RSaPj5rPstTUzJxaBNMA7iGArIDxyR0diRZxBaQbbvY
+- **Live demo (no login):** https://bandar-ghousemoddin.github.io/connext-app-prototype/
 - **GitHub:** https://github.com/bandar-ghousemoddin/connext-app-prototype
 - **Analysis:** [`ANALYSIS.md`](./ANALYSIS.md) · **Setup:** [`README.md`](./README.md)
 
